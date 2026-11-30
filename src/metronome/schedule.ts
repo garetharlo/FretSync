@@ -1,0 +1,13 @@
+export const METERS={'2/4':2,'3/4':3,'4/4':4,'6/8':2,'12/8':4,'5/4':5,'7/8':7} as const;
+export type Meter=keyof typeof METERS;
+export interface MetronomeConfig {bpm:number;meter:Meter;subdivision:number;accents:boolean[];volume:number;sound:'wood'|'bright'|'soft';trainer:boolean;increment:number;barsPerStep:number;target:number}
+export const DEFAULT_METRONOME:MetronomeConfig={bpm:100,meter:'4/4',subdivision:1,accents:[true,false,false,false],volume:.55,sound:'wood',trainer:false,increment:5,barsPerStep:4,target:140};
+export function normalizeMetronome(value:Partial<MetronomeConfig>):MetronomeConfig {const number=(v:unknown,a:number,b:number,f:number)=>typeof v==='number'&&Number.isFinite(v)?Math.max(a,Math.min(b,v)):f;const meter=Object.hasOwn(METERS,value.meter||'')?value.meter!:'4/4',beats=METERS[meter],bpm=number(value.bpm,30,260,100);return {bpm,meter,subdivision:Math.round(number(value.subdivision,1,4,meter==='6/8'||meter==='12/8'?3:1)),accents:Array.from({length:beats},(_,i)=>value.accents?.[i]??(i===0||(meter==='7/8'&&(i===2||i===4)))),volume:number(value.volume,0,1,.55),sound:['wood','bright','soft'].includes(value.sound||'')?value.sound!:'wood',trainer:value.trainer===true,increment:Math.round(number(value.increment,1,30,5)),barsPerStep:Math.round(number(value.barsPerStep,1,64,4)),target:number(value.target,bpm,260,Math.max(140,bpm))}}
+export interface Tick {frame:number;time:number;beat:number;part:number;bar:number;bpm:number;accent:boolean}
+export class MetronomeSchedule {
+ config:MetronomeConfig;private ideal:number;private index=0;private bpm:number;
+ constructor(config:MetronomeConfig,private sampleRate:number,startFrame=0){this.config=normalizeMetronome(config);this.ideal=startFrame;this.bpm=this.config.bpm}
+ get nextFrame(){return Math.round(this.ideal)}
+ next():Tick {const c=this.config,ticksPerBar=METERS[c.meter]*c.subdivision,bar=Math.floor(this.index/ticksPerBar);if(this.index>0&&this.index%ticksPerBar===0&&c.trainer&&bar%c.barsPerStep===0)this.bpm=Math.min(c.target,this.bpm+c.increment);const beat=Math.floor((this.index%ticksPerBar)/c.subdivision),part=this.index%c.subdivision,frame=this.nextFrame;const event={frame,time:frame/this.sampleRate,beat,part,bar,bpm:this.bpm,accent:c.accents[beat]&&part===0};this.ideal+=this.sampleRate*60/(this.bpm*c.subdivision);this.index++;return event}
+}
+export function tappedBpm(taps:number[]):number|null {if(taps.length<2)return null;const gaps=taps.slice(1).map((t,i)=>t-taps[i]).filter(t=>t>0&&t<2200);if(!gaps.length)return null;gaps.sort((a,b)=>a-b);const median=gaps[Math.floor(gaps.length/2)];return Math.max(30,Math.min(260,Math.round(60000/median)))}

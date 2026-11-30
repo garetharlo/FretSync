@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon background: the Play key's hot orange, top-left to bottom-right. The launcher shows only the middle two
+     thirds of this 108dp canvas, so the two colours are pushed a quarter step past #FF8A2B and #FF4D1A to make the
+     visible part run exactly from one to the other. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:type="linear" android:angle="315" android:startColor="#FF992F" android:endColor="#FF3E16" />
+</shape>

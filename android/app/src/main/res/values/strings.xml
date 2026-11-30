@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FretSync</string>
+    <string name="title_activity_main">FretSync</string>
+    <string name="package_name">io.github.garetharlo.fretsync</string>
+    <string name="custom_url_scheme">io.github.garetharlo.fretsync</string>
+</resources>

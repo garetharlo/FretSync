@@ -1,0 +1,236 @@
+{
+  "recorded": "2026-11-30",
+  "method": "Gradle releaseRuntimeClasspath of android/app, offline; licences read from the POM and library files in the local Gradle cache. No NOTICE file was found inside any of these library files. Record again if the Gradle dependencies change.",
+  "libraries": [
+    {
+      "coordinate": "androidx.appcompat:appcompat:1.7.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.activity:activity:1.11.0",
+      "license": "Apache-2.0",
+      "basis": "LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.8.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.0.21",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "org.jetbrains:annotations:23.0.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.core:core-ktx:1.17.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM and LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.core:core:1.17.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM and LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.annotation:annotation-experimental:1.4.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.collection:collection-jvm:1.4.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.concurrent:concurrent-futures:1.1.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "com.google.guava:listenablefuture:1.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.core:core-viewtree:1.0.0",
+      "license": "Apache-2.0",
+      "basis": "LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.interpolator:interpolator:1.0.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-common:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.arch.core:core-common:2.2.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.arch.core:core-runtime:2.2.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-livedata:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-process:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.profileinstaller:profileinstaller:1.4.0",
+      "license": "Apache-2.0",
+      "basis": "LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.startup:startup-runtime:1.1.1",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.tracing:tracing:1.2.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.savedstate:savedstate:1.2.1",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.0",
+      "license": null,
+      "basis": null
+    },
+    {
+      "coordinate": "androidx.appcompat:appcompat-resources:1.7.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.vectordrawable:vectordrawable:1.1.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.cursoradapter:cursoradapter:1.0.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.drawerlayout:drawerlayout:1.0.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.customview:customview:1.0.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.emoji2:emoji2:1.3.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.emoji2:emoji2-views-helper:1.3.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.fragment:fragment:1.8.9",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.loader:loader:1.0.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.viewpager:viewpager:1.0.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.resourceinspection:resourceinspection-annotation:1.0.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    },
+    {
+      "coordinate": "androidx.coordinatorlayout:coordinatorlayout:1.3.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM and LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.core:core-splashscreen:1.2.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM and LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "androidx.webkit:webkit:1.14.0",
+      "license": "Apache-2.0",
+      "basis": "Maven POM and LICENSE.txt inside the library"
+    },
+    {
+      "coordinate": "org.apache.cordova:framework:14.0.1",
+      "license": "Apache-2.0",
+      "basis": "Maven POM"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+export const CAPO:number;
+export const TEMPO:number;
+export const LEAD_IN:number;
+export const TAB_NAME:string;
+export const WAVE_NAME:string;
+export const LEAD:[number,number,number][];
+export function tabBytes():Uint8Array;
+export function playedNotes():{start:number;midi:number;string:number;fret:number}[];
+export function waveBytes():Uint8Array;

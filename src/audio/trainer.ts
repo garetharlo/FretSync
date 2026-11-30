@@ -1,0 +1,2 @@
+export interface TrainerState {speed:number;target:number;increment:number;loopsPerStep:number;passes:number;rejected:boolean}
+export function completePass(state:TrainerState):TrainerState {if(state.rejected)return {...state,rejected:false};const passes=state.passes+1;if(passes<state.loopsPerStep)return {...state,passes};return {...state,passes:0,speed:Math.min(state.target,state.speed+state.increment)}}

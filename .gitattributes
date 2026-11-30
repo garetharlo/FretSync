@@ -1,0 +1,5 @@
+# LF on every system, so a build does not show files as changed and file hashes match.
+* text=auto eol=lf
+*.bat text eol=crlf
+# Licence texts are shipped byte for byte; never convert their line endings.
+public/legal/licenses/** -text

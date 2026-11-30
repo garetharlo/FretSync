@@ -1,0 +1,195 @@
+/* Explore: every tab styled like the Chords drawing. */
+#theory-view:not([hidden]){display:flex;flex-direction:column}
+.theory-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding:0 36px;flex:none;overflow-x:auto}
+.theory-tabs button{height:46px;min-height:44px;display:flex;align-items:center;padding:0 20px;font-size:17px;font-weight:600;color:var(--t3);border:0;border-bottom:3px solid transparent;border-radius:0;background:none;white-space:nowrap}
+.theory-tabs button:hover:not(:disabled){background:none;color:var(--t1)}
+.theory-tabs button[aria-pressed=true]{color:var(--amber-hi);border-bottom-color:var(--amber)}
+.theory-tabs button:focus-visible{border-radius:12px}
+.theory-workbench{display:grid;grid-template-columns:376px minmax(0,1fr);grid-template-areas:"ctl name" "ctl inst";grid-template-rows:auto 1fr;gap:0 32px;padding:16px 36px 20px;align-content:start}
+#theory-selectors,#chord-controls{grid-area:ctl;display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--bg-surface);border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);box-shadow:var(--shadow-card);border-radius:16px;padding:16px}
+#theory-selectors label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);font-weight:700}
+#theory-selectors select{min-height:48px;font-size:17px;text-transform:none;letter-spacing:0;width:100%}
+#theory-selectors .check-row{flex-direction:row;text-transform:none;letter-spacing:0;font-family:var(--ui);font-size:16px;color:var(--t2);font-weight:600}
+#theory-whole-toggle{align-self:flex-start;min-height:46px;border-radius:12px}
+
+/* Scales & Arpeggios: slim single-row toolbar above a full-width fretboard */
+.theory-workbench[data-theory-mode=scales],
+.theory-workbench[data-theory-mode=arpeggios]{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "ctl" "inst";gap:12px 0}
+.theory-workbench[data-theory-mode=scales] #theory-name,
+.theory-workbench[data-theory-mode=arpeggios] #theory-name{font-size:40px;padding-bottom:0}
+.theory-workbench[data-theory-mode=scales] #theory-selectors,
+.theory-workbench[data-theory-mode=arpeggios] #theory-selectors{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:10px 16px}
+.theory-workbench[data-theory-mode=scales] #theory-selectors label,
+.theory-workbench[data-theory-mode=arpeggios] #theory-selectors label{flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+.theory-workbench[data-theory-mode=scales] #theory-selectors select,
+.theory-workbench[data-theory-mode=arpeggios] #theory-selectors select{min-height:44px;font-size:15px;width:auto;min-width:84px}
+.theory-workbench[data-theory-mode=scales] #theory-kind,
+.theory-workbench[data-theory-mode=arpeggios] #theory-kind{min-width:190px}
+.theory-workbench[data-theory-mode=scales] #theory-pattern,
+.theory-workbench[data-theory-mode=arpeggios] #theory-pattern{min-width:168px}
+.theory-workbench[data-theory-mode=scales] #theory-whole-toggle,
+.theory-workbench[data-theory-mode=arpeggios] #theory-whole-toggle{margin-left:auto;align-self:center;min-height:44px;padding:0 16px;font-size:14px}
+.theory-workbench[data-theory-mode=scales] #theory-neck,
+.theory-workbench[data-theory-mode=arpeggios] #theory-neck{height:212px}
+.chord-roots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#chord-controls button{min-height:50px;font-family:var(--disp);font-weight:700;font-size:20px;border-radius:13px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);box-shadow:none;padding:0;transition:all 0.14s ease}
+#chord-controls button:hover:not(:disabled){background:var(--bg-elevated-hover);border-color:var(--border-strong)}
+#chord-controls button[aria-pressed=true]{background:var(--accent-hot-soft);border:1.5px solid var(--accent-hot-border);color:var(--accent-hot);box-shadow:0 0 16px var(--accent-hot-soft)}
+.chord-types{display:block;height:auto}
+#chord-types{display:flex;flex-wrap:wrap;gap:8px}
+#chord-types button{min-height:46px;min-width:48px;padding:0 13px;font-family:var(--ui);font-size:16px;font-weight:600;border-radius:11px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);box-shadow:none}
+#chord-types button:hover:not(:disabled){background:var(--bg-elevated-hover);border-color:var(--border-strong)}
+#chord-types button[aria-pressed=true]{background:var(--accent-hot-soft);border:1.5px solid var(--accent-hot-border);color:var(--accent-hot);box-shadow:0 0 16px var(--accent-hot-soft)}
+#chord-more summary{min-height:44px;color:var(--t2)}
+#chord-more label{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px}
+#theory-name{grid-area:name;font-family:var(--disp);font-size:46px;font-weight:700;letter-spacing:-0.02em;line-height:1.05;padding-bottom:12px}
+#theory-name small{font-family:var(--body,inherit);font-size:18px;font-weight:500;color:var(--t3);margin-left:12px;letter-spacing:.4px}
+.theory-instrument{grid-area:inst;display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--bg-surface);border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);box-shadow:var(--shadow-card);border-radius:16px;padding:16px 20px}
+.theory-diagram{min-width:0;display:flex;flex-direction:column;gap:14px}
+.neck-scroll{overflow-x:auto;overflow-y:hidden;min-width:0;width:100%;max-width:var(--neck-max-w,100%);margin-inline:auto;border:1px solid var(--border-subtle);border-top:2px solid rgba(255,210,160,0.16);border-bottom:2px solid rgba(0,0,0,0.55);border-radius:14px;background:#0C0910;box-shadow:inset 0 8px 18px rgba(0,0,0,0.45),0 8px 24px rgba(0,0,0,0.24);scrollbar-color:var(--track) transparent}
+#theory-neck,#reverse-canvas{display:block;width:100%;min-width:0;height:200px;touch-action:auto}
+.position-window #theory-neck{min-width:0;touch-action:auto}
+.theory-play{position:absolute;top:0;right:148px;height:var(--hh);display:flex;align-items:center;gap:14px;z-index:32}
+@media(min-width:760px) and (max-width:900px){.theory-play{right:132px}}
+.theory-play #exercise-play{height:44px;min-height:44px;padding:0 20px;font-size:14px;border-radius:12px}
+.theory-play #chord-changes{height:44px;min-height:44px;padding:0 16px;font-size:14px;border-radius:12px;white-space:nowrap}
+.theory-play output{color:var(--t3);font-size:14px;max-width:240px}
+
+/* Horizontal chord boxes (matching Song Player & ExplorerNeck orientation: string 1 top, string 6 bottom, nut on left) */
+.chord-boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:flex-start}
+.chord-card{--gh:98px;--dot:16px;--nut-w:20px;display:flex;flex-direction:column;align-items:center;gap:5px;width:162px;min-height:124px;padding:8px 10px;border-radius:14px;border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);background:var(--bg-elevated);color:var(--text-secondary);font-size:13px;font-weight:600;transition:all 0.14s ease}
+.chord-card:not(.chord-hero):hover:not(:disabled){background:var(--bg-elevated-hover);border-color:var(--border-strong)}
+.chord-card.chord-hero{--gh:168px;--dot:26px;--nut-w:36px;width:100%;max-width:none;order:-1;flex:1 0 100%;align-self:center;border:0;background:none;padding:6px 14px 6px;min-height:0;gap:6px}
+.chord-card.chord-hero .chord-neck,.chord-card.chord-hero .chord-frets{max-width:440px}
+.chord-card:not(.chord-hero)[aria-pressed=true]{border:1.5px solid var(--accent-hot-border);background:var(--accent-hot-soft);color:var(--accent-hot);box-shadow:0 0 16px var(--accent-hot-soft)}
+.chord-neck{display:flex;align-items:stretch;gap:6px;width:100%}
+.chord-card.left-handed .chord-neck{flex-direction:row-reverse}
+.chord-nut{display:grid;grid-template-rows:repeat(6,1fr);align-items:center;justify-items:center;width:var(--nut-w);flex:none;height:var(--gh)}
+.chord-nut>i{font-style:normal;font-family:var(--mono);font-weight:700;color:var(--text-muted);font-size:max(12px,calc(var(--dot) * .68));line-height:1;display:grid;place-items:center;width:var(--dot);height:var(--dot);border-radius:50%}
+.chord-nut>i.is-open{color:var(--text-secondary)}
+.chord-nut>i.is-root{color:var(--accent-hot);text-shadow:0 0 10px var(--accent-hot-glow)}
+.chord-nut>i.sounding{outline:2.5px solid var(--accent-sync);background:var(--accent-sync-soft);color:var(--accent-sync)}
+.chord-grid{position:relative;flex:1;min-width:0;height:var(--gh);display:grid;grid-template-rows:repeat(6,1fr);background:linear-gradient(to right,transparent calc(100% - 1.5px),var(--fret-wire-solid) calc(100% - 1.5px)) 0 0/25% 100% repeat-x,linear-gradient(180deg,var(--wood-top) 0%,var(--wood-bottom) 100%);border:1px solid rgba(255,210,160,0.2);border-radius:7px;box-shadow:inset 0 6px 14px rgba(0,0,0,0.38),0 0 0 1px rgba(9,16,38,0.22)}
+.chord-grid.at-nut{border-left:calc(var(--dot) * .2 + 3px) solid var(--nut-color)}
+.chord-card.left-handed .chord-grid.at-nut{border-left:1px solid rgba(255,210,160,0.2);border-right:calc(var(--dot) * .2 + 3px) solid var(--nut-color)}
+.chord-grid>i{position:relative;display:block}
+.chord-grid>i::before{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:1.4px;background:var(--string-plain)}
+.chord-grid>i:nth-of-type(4)::before{height:2px;background:var(--string-wound)}
+.chord-grid>i:nth-of-type(5)::before{height:2.4px;background:var(--string-wound)}
+.chord-grid>i:nth-of-type(6)::before{height:2.8px;background:var(--string-wound)}
+.chord-barre{position:absolute;z-index:1;left:calc(var(--col) * 25%);top:calc(var(--top) * 100% / 6);height:calc(var(--span) * 100% / 6);width:calc(var(--dot) * .56);transform:translateX(-50%);background:rgba(244,247,255,0.88);border-radius:999px}
+.chord-grid b{position:absolute;z-index:2;left:calc(var(--col) * 25%);top:50%;transform:translate(-50%,-50%);width:var(--dot);height:var(--dot);border-radius:50%;background:#F4F7FF;color:#091026;display:grid;place-items:center;font-family:var(--mono);font-size:max(12px,calc(var(--dot) * .54));font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.45)}
+.chord-grid b.is-root{background:var(--accent-hot);color:var(--accent-hot-text);box-shadow:0 0 12px var(--accent-hot-glow)}
+.chord-grid b.sounding{outline:3px solid var(--accent-sync);outline-offset:2px;box-shadow:0 0 14px var(--accent-sync-glow)}
+.chord-frets{display:grid;grid-template-columns:repeat(4,1fr);width:100%;padding-left:calc(var(--nut-w) + 6px);font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;line-height:1.2}
+.chord-card.left-handed .chord-frets{padding-left:0;padding-right:calc(var(--nut-w) + 6px)}
+.chord-fret-badge{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text-muted);line-height:1}
+.chord-caption{font-size:12px;line-height:1.2;color:inherit}
+
+.note-buttons{display:flex;gap:8px;flex-wrap:wrap}.note-buttons button{min-width:52px;font-size:14px;padding:0 10px}
+.note-buttons small{display:block;color:var(--t3)}
+
+/* Key Helper: single-row 7 diatonic tiles, progression strip & live horizontal chord voicing */
+#theory-keys{display:flex;flex-direction:column;gap:14px}
+.key-family{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:100%}
+.key-family button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:68px;padding:8px 4px;border-radius:14px;background:var(--keyface);border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);box-shadow:var(--keyshadow);transition:all 0.14s ease}
+.key-family button:hover:not(:disabled){background:var(--bg-elevated-hover);border-color:var(--border-strong)}
+.key-family button[aria-pressed=true]{background:var(--accent-hot-soft);border:1.5px solid var(--accent-hot-border);color:var(--accent-hot);box-shadow:0 0 14px var(--accent-hot-soft)}
+.key-family button.is-playing{background:var(--accent-hot);border-color:var(--accent-hot);color:var(--accent-hot-text);box-shadow:0 0 18px var(--accent-hot-glow);transform:translateY(-1px)}
+.key-family button.is-playing .key-roman,.key-family button.is-playing .key-chord-qual{color:var(--accent-hot-text);opacity:.85}
+.key-roman{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--t3);line-height:1}
+.key-chord-sym{font-family:var(--disp);font-size:21px;font-weight:700;line-height:1.1}
+.key-chord-qual{font-size:11px;font-weight:600;color:var(--t3);line-height:1}
+.key-progression-box{display:flex;flex-direction:column;gap:10px}
+.key-prog-select{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.key-prog-select span{font-family:var(--mono);font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--t3);font-weight:700;white-space:nowrap}
+.key-prog-select select{min-height:44px;font-size:15px;min-width:210px;max-width:300px}
+.key-progression-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;border-radius:12px;background:var(--bg-canvas);border:1px solid var(--border-subtle)}
+.prog-step{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:56px;padding:0 12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-top-color:var(--border-top-lit);font-size:15px;font-weight:700;color:var(--t1);transition:all 0.14s ease}
+.prog-step:hover:not(:disabled){background:var(--bg-elevated-hover);border-color:var(--border-strong)}
+.prog-step small{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--t3)}
+.prog-step.is-active{background:var(--accent-hot);border-color:var(--accent-hot);color:var(--accent-hot-text);box-shadow:0 0 16px var(--accent-hot-glow);transform:scale(1.04)}
+.prog-step.is-active small{color:var(--accent-hot-text);opacity:.85}
+.key-progression-strip.is-compact .prog-step{min-width:44px;padding:0 8px;font-size:13px}
+.prog-arrow{color:var(--t3);font-family:var(--mono);font-size:13px;user-select:none}
+.key-voicing{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;background:var(--bg-canvas);border:1px solid var(--border-subtle)}
+.key-voicing-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:wrap}
+.key-voicing-head h3{font-family:var(--disp);font-size:21px;font-weight:700;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.key-voicing-roman{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-hot);padding:2px 7px;border-radius:6px;background:var(--accent-hot-soft);border:1px solid var(--accent-hot-border)}
+.key-voicing-head small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--t3)}
+.key-open-chords{min-height:44px;padding:0 14px;font-size:13px;border-radius:10px}
+.key-voicing .chord-card.chord-hero{order:0;--gh:148px;--dot:22px;--nut-w:32px;padding:4px 8px 2px}
+.key-voicing .chord-card.chord-hero .chord-neck,.key-voicing .chord-card.chord-hero .chord-frets{max-width:390px}
+
+.fifths-circle{position:relative;width:310px;height:310px;margin:10px auto}
+.fifths-circle button{position:absolute;left:calc(50% + 125px * sin(var(--i) * 30deg) - 24px);top:calc(50% - 125px * cos(var(--i) * 30deg) - 24px);width:48px;height:48px;min-height:48px;padding:0;border-radius:50%}
+.fifths-circle button[aria-pressed=true]{border-color:var(--amber-b);background:var(--tint);color:var(--amber-hi)}
+#theory-view>details,#theory-view>.tool-details{margin:0 36px}
+#theory-view details label{display:flex;flex-direction:column;gap:6px;font-size:14px;max-width:360px}
+.theory-inline-actions{display:flex;gap:10px;flex-wrap:wrap}
+#reverse-results{display:flex;gap:8px;flex-wrap:wrap}
+
+@media(max-width:1100px){
+ .theory-workbench{grid-template-columns:1fr;grid-template-areas:"name" "ctl" "inst";padding:16px 24px;gap:14px 0}
+ .theory-tabs{padding:0 14px}.theory-tabs button{padding:0 14px;font-size:16px}
+ #theory-name{font-size:40px;padding:0}
+ #theory-view>details,#theory-view>.tool-details{margin:0 24px}
+}
+@media(max-width:759px){
+ .theory-play{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;padding:10px 14px;background:var(--topbar-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border-subtle);box-shadow:var(--shadow-dock);z-index:20}
+ .chord-roots{grid-template-columns:repeat(4,1fr)}
+ /* Two chord boxes per row, filling the width: at 106px the fret grid was only 50px wide and looked squeezed. */
+ .chord-card{--gh:94px;--dot:15px;--nut-w:18px;width:calc(50% - 4px);max-width:190px;min-height:118px;padding:6px 6px}
+ .chord-card.chord-hero{--gh:144px;--dot:22px;--nut-w:30px;width:100%;max-width:340px;padding:4px 6px}
+ .chord-boxes{gap:8px}
+ .theory-tabs{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:0 6px}
+ .theory-tabs button{padding:0 2px;font-size:14px;white-space:normal;height:52px;min-height:52px;justify-content:center;text-align:center}
+ .theory-workbench{grid-template-areas:"name" "inst" "ctl";padding:12px 14px}
+ .theory-workbench:has(#theory-selectors:not([hidden])){grid-template-areas:"name" "ctl" "inst"}
+ #theory-selectors{gap:10px}
+ .theory-workbench[data-theory-mode=scales] #theory-selectors label,
+ .theory-workbench[data-theory-mode=arpeggios] #theory-selectors label{flex:1 1 auto;min-width:0}
+ .theory-workbench[data-theory-mode=scales] #theory-selectors select,
+ .theory-workbench[data-theory-mode=arpeggios] #theory-selectors select{flex:1;min-width:0}
+ .theory-workbench[data-theory-mode=scales] #theory-whole-toggle,
+ .theory-workbench[data-theory-mode=arpeggios] #theory-whole-toggle{margin-left:0}
+ #theory-view:not([hidden]){padding-bottom:84px}
+ #theory-neck,#reverse-canvas{min-width:660px;height:180px;touch-action:pan-x}
+ .theory-workbench[data-theory-mode=scales] #theory-neck,
+ .theory-workbench[data-theory-mode=arpeggios] #theory-neck{height:180px}
+ .position-window #theory-neck{min-width:0;touch-action:auto}
+ .key-family{overflow-x:auto;grid-template-columns:repeat(7,minmax(46px,1fr));gap:5px}
+ .key-chord-sym{font-size:17px}
+ .key-chord-qual{font-size:10px}
+}
+@media(max-height:520px){
+ .theory-tabs button{height:44px;min-height:44px}
+ .theory-workbench{grid-template-areas:"name" "inst" "ctl";padding:10px 24px}
+ #theory-name{font-size:28px;padding:0}
+ .theory-workbench[data-theory-mode=scales] #theory-name,
+ .theory-workbench[data-theory-mode=arpeggios] #theory-name{font-size:28px}
+ #theory-neck,#reverse-canvas,
+ .theory-workbench[data-theory-mode=scales] #theory-neck,
+ .theory-workbench[data-theory-mode=arpeggios] #theory-neck{height:150px}
+ .chord-card{--gh:92px;--dot:15px;--nut-w:18px;width:136px;min-height:112px;padding:6px 8px}
+ .chord-card.chord-hero{--gh:124px;--dot:20px;--nut-w:28px;padding:4px 10px;max-width:340px;width:100%}
+ .theory-play{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;padding:8px 14px;background:var(--topbar-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border-subtle);box-shadow:var(--shadow-dock);z-index:20}
+ #theory-view:not([hidden]){padding-bottom:76px}
+}
+@media (min-width:900px){
+ .chord-boxes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+ .chord-boxes>.chord-hero{flex:1 0 100%;max-width:none;width:100%;align-items:center}
+}
+
+.chord-notes{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chord-notes::before{content:'Notes';display:block;width:100%;font-family:var(--mono);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin:4px 0 2px}
+#chord-note-names{display:flex;gap:12px;font-family:var(--disp);font-size:34px;font-weight:700;letter-spacing:-0.02em;color:var(--t1)}
+#chord-note-names .root{color:var(--accent-hot)}
+#chord-note-words{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--text-muted)}
+#chord-roots::before,.chord-types::before{display:block;width:100%;font-family:var(--mono);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin:0 0 6px}
+#chord-roots::before{content:'Root'}.chord-types::before{content:'Type';margin-top:6px}
+#chord-roots{flex-wrap:wrap}
+#exercise-play[data-state=play]::before{content:'';display:inline-block;width:0;height:0;border-left:12px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-right:10px;vertical-align:-1px}
+#exercise-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#chord-roots::before,.chord-types::before{grid-column:1/-1;flex:0 0 100%}
+.chord-types{display:block!important;height:auto!important}

@@ -1,0 +1,20 @@
+{"format":"fretsync-notes","version":1,"title":"Made-up tab lane tune","source":"Written by hand for the tab lane check, not from a real song","duration":7.5,"notes":[
+ {"start":0.5,"duration":0.45,"midi":64,"string":1,"fret":0},
+ {"start":1.0,"duration":0.19,"midi":76,"string":1,"fret":12},
+ {"start":1.19,"duration":0.19,"midi":77,"string":1,"fret":13},
+ {"start":1.38,"duration":0.19,"midi":79,"string":1,"fret":15},
+ {"start":1.6,"duration":0.5,"midi":66,"string":2,"fret":7,"technique":["bend"],"bend":2},
+ {"start":2.2,"duration":0.2,"midi":64,"string":2,"fret":5},
+ {"start":2.4,"duration":0.2,"midi":66,"string":2,"fret":7,"technique":["hammer"]},
+ {"start":2.6,"duration":0.2,"midi":64,"string":2,"fret":5,"technique":["pull"]},
+ {"start":3.0,"duration":0.6,"midi":62,"string":3,"fret":7,"technique":["vibrato"]},
+ {"start":3.7,"duration":0.2,"midi":60,"string":3,"fret":5,"technique":["slide"]},
+ {"start":3.9,"duration":0.4,"midi":62,"string":3,"fret":7},
+ {"start":4.4,"duration":0.5,"midi":76,"string":1,"fret":12,"technique":["harmonic"]},
+ {"start":4.4,"duration":0.5,"midi":71,"string":2,"fret":12},
+ {"start":5.0,"duration":0.4,"midi":47,"string":5,"fret":2,"technique":["palm_mute"]},
+ {"start":5.0,"duration":0.4,"midi":52,"string":4,"fret":2},
+ {"start":5.4,"duration":0.4,"midi":47,"string":5,"fret":2,"technique":["palm_mute"]},
+ {"start":6.0,"duration":0.4,"midi":64,"string":2,"fret":5,"technique":["ghost"]},
+ {"start":6.5,"duration":0.3,"midi":59,"string":4,"fret":9,"technique":["wobble","bend"],"bend":"lots"}
+]}

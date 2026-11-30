@@ -1,0 +1,13 @@
+{
+  "scope": "Tools used to generate original PWA icons; no Python or Pillow runtime code ships in the web app.",
+  "python": {
+    "version": "3.12.10",
+    "license": "PSF-2.0",
+    "source": "https://docs.python.org/3.12/license.html"
+  },
+  "pillow": {
+    "version": "12.1.1",
+    "license": "MIT-CMU",
+    "source": "https://github.com/python-pillow/Pillow/blob/12.1.1/LICENSE"
+  }
+}
