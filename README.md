@@ -2,6 +2,8 @@
 
 A guitar practice app that runs in your browser. Load a recording, see the notes on a guitar neck, slow it down and loop the hard part. It also has a tuner, a metronome, scale and chord explorers, a fretboard memory game and jam tracks. There is no account, and it does not upload your songs or sound.
 
+**Try it online:** https://garetharlo.github.io/FretSync/
+
 Shared as it is. It was built with AI helpers and is not actively maintained.
 
 ![The built-in example: tab lane above the guitar neck](docs/screenshots/song.png)
